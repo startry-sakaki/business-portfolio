@@ -1,0 +1,25 @@
+.surface {
+  background: var(--color-surface);
+}
+
+.background {
+  background: var(--color-background);
+}
+
+.spMd {
+  padding-block: var(--space-48);
+}
+
+.spSm {
+  padding-block: var(--space-32);
+}
+
+@media (min-width: 1024px) {
+  .pcLg {
+    padding-block: var(--space-64);
+  }
+
+  .pcMd {
+    padding-block: var(--space-48);
+  }
+}

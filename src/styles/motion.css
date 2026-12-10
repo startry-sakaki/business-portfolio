@@ -1,0 +1,32 @@
+/*
+ * ページ読み込み時の演出（CSS Animation）
+ * 遅延は style の --motion-delay で指定する（constants/motion.js の heroDelayStyle を使う）
+ * 時間は --motion-duration で上書きできる
+ */
+
+/*
+ * フォーカスイン: ぼやけた状態からピントが合って表示される（移動なし）
+ * 終了後に filter: blur(0) を残さないよう、fill-mode は backwards（遅延中のみ開始状態を適用）
+ */
+.motion-focus-in {
+  animation: motion-focus-in var(--motion-duration, var(--motion-duration-hero-title))
+    var(--motion-easing-focus-in) var(--motion-delay, 0ms) backwards;
+}
+
+@keyframes motion-focus-in {
+  from {
+    opacity: 0;
+    filter: blur(var(--motion-blur));
+  }
+
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-focus-in {
+    animation: none;
+  }
+}
